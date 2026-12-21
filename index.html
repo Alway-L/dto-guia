@@ -248,6 +248,25 @@ html,body{overflow-x:clip;max-width:100%}
 .upc li{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0;border-top:1px solid #29f0d01a}
 
 @media (max-width:640px){.set-tb thead{display:none}.set-tb,.set-tb tbody{display:block}.set-tb tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.set-tb td{display:block;border:0;padding:0;font-size:13.5px;line-height:1.4}.set-tb td:first-child{grid-column:1/-1;font-size:15px}.set-tb td[data-l]::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:2px}.set-tb td[data-l*="refin"]{grid-column:1/-1}}
+
+.mob{display:none}
+@media(max-width:600px){.skt .mob{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}}
+@media(max-width:640px){table.stk thead{display:none}table.stk,table.stk tbody{display:block;width:100%}table.stk tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 4px;border-bottom:1px solid var(--line)}table.stk td{display:block;border:0!important;padding:0!important;font-size:13.5px;line-height:1.4;white-space:normal!important;min-width:0;overflow-wrap:anywhere}table.stk td:first-child{grid-column:1/-1;font-weight:700;font-size:15px}table.stk td[data-l]::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:2px;font-weight:400}table.stk td.wide{grid-column:1/-1}table.stk td:empty{display:none}}
+
+.upj{margin-top:10px;border:1px dashed var(--a);padding:8px 10px}.upj>small{color:var(--a);display:block;margin-bottom:4px}
+.upj-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;padding:4px 0}.upj-r b{font-family:var(--fd);font-size:13px}.upj-r span{display:inline-flex;align-items:center;gap:4px}
+
+.mtc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mtc button{border:1px solid var(--line);background:var(--p);color:var(--ink);padding:6px 12px;font-weight:600;font-size:14px}.mtc button[aria-pressed=true]{background:var(--a);color:var(--bg);border-color:var(--a)}
+.mtb{display:grid;gap:6px}.mtr{display:grid;grid-template-columns:64px 1fr;min-height:88px;border:1px solid var(--line);background:var(--p);cursor:pointer}
+.mtl{background:var(--t);display:grid;place-items:center}.mtl b{font:800 30px var(--fd);color:#050d10}
+.mti{display:flex;flex-wrap:wrap;gap:6px;padding:6px;align-content:flex-start}.mte{color:var(--mut);font-size:13px;align-self:center;padding:4px}
+.mtd{width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid transparent;background:rgba(0,0,0,.25);color:var(--ink);padding:4px 2px;cursor:grab;touch-action:manipulation}
+.mtd img,.mtd .eg{width:52px;height:52px;object-fit:contain;pointer-events:none}.mtd small{font-size:10.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.mtd.on{border-color:var(--o);box-shadow:0 0 0 2px var(--o) inset;background:rgba(255,122,26,.15)}
+.mtp{margin-top:12px;border:1px dashed var(--line);padding:8px;cursor:pointer}.mtp>small{color:var(--mut);display:block;padding:0 4px 4px}
+.mts{position:sticky;bottom:10px;background:var(--bg);border:1px solid var(--o);padding:8px 10px;z-index:5}
+.mta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.mto{padding:12px;margin-top:10px}.mto img{width:100%;height:auto;display:block}
+@media(max-width:600px){.mtr{grid-template-columns:46px 1fr;min-height:80px}.mtl b{font-size:24px}.mtd{width:64px}.mtd img,.mtd .eg{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -548,7 +567,7 @@ const TH=[
 const S={ti:0,tab:"inicio",grp:"all",cls:"all",att:"all",q:"",open:-1,st:-1,done:[],step:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem("dtoguia")||"{}"))}catch(e){}
 S.open=-1;S.q="";if(!TH[S.ti])S.ti=0;
-const save=()=>{try{localStorage.setItem("dtoguia",JSON.stringify({ti:S.ti,done:S.done,grp:S.grp,cls:S.cls,att:S.att,pm:S.pm,ps:S.ps,pp:S.pp,pdv:S.pdv,party:S.party,wk:S.wk,own:S.own,calc:S.calc,cq:S.cq}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("dtoguia",JSON.stringify({ti:S.ti,done:S.done,grp:S.grp,cls:S.cls,att:S.att,pm:S.pm,ps:S.ps,pp:S.pp,pdv:S.pdv,party:S.party,wk:S.wk,own:S.own,calc:S.calc,cq:S.cq,mtl:S.mtl,mtc:S.mtc}))}catch(e){}};
 const TABS=[["inicio","Início","01"],["digidex","Digidex","02"],["guia","Guia","03"],["eventos","Eventos","04"]];
 
 
@@ -593,7 +612,7 @@ ${st?'':`<div class="kv"><div><small>Classe</small><b>${CL[d[2]][0]}</b></div><d
 <p><b>Como obter:</b> ${esc(d[4])}</p><div class="mec"><b>Mecânica.</b> ${fz(d[5],d)}</div>${buildBlock(d)}`}
 ${L?`<h3 style="margin:18px 0 8px;font-size:18px">Linha de evolução</h3><div class="lineh"><button data-st="-1" aria-pressed="${S.st<0}"><div class="ph">★</div>Visão geral</button>${L.map((x,i)=>`<button data-st="${i}" aria-pressed="${S.st==i}">${x.img?`<img src="${IMG[x.img]}" alt="" loading="lazy">`:'<div class="ph">?</div>'}${esc(x.n)}<small>${x.st.split(" · ")[0]}</small></button>`).join('')}</div>`:''}
 <h3 style="margin:16px 0 4px;font-size:18px">Skills de ${esc(st?st.n:(ms&&ms.sk.length?ms.n:d[0]))}</h3>
-${skills?(skills.length?`<table class="skt"><thead><tr><th></th><th>Skill</th><th>Dano</th><th class="hide">Recarga</th><th class="hide">DS</th></tr></thead><tbody>${skills.map((k,ki)=>`<tr><td><img src="${IMG[k[0]]}" alt=""></td><td><span class="fk">F${ki+1}</span> <b>${esc(k[1])}</b>${rk?`<span class="upb${rk.r[ki]==1?" b1":""}">↑ ${rk.r[ki]}º</span>`:""} <span class="tag m">${k[6]}</span><p>${esc(k[8])}</p></td><td class="pc">${k[2]}</td><td class="hide">${k[4]}</td><td class="hide">${k[5]}</td></tr>`).join('')}</tbody></table><p class="note">${(st||ms||{}).lv?`Dano das skills no nível ${(st||ms).lv} (sobe até 10/10 com a maestria).`:"Dano como aparece nos prints do jogo. Cada skill sobe até 10/10 com a maestria."}${rk?(rk.man?" ↑ = ordem sugerida para upar com a maestria (o motivo está na build, na Visão geral).":" ↑ = ordem sugerida para upar: primeiro a skill que prepara a mecânica do Mega, depois a de mais dano por segundo."):""}</p>`:'<p class="note">Skills a registrar com os prints do jogo.</p>'):
+${skills?(skills.length?`<table class="skt"><thead><tr><th></th><th>Skill</th><th>Dano</th><th class="hide">Recarga</th><th class="hide">DS</th></tr></thead><tbody>${skills.map((k,ki)=>`<tr><td><img src="${IMG[k[0]]}" alt=""></td><td><span class="fk">F${ki+1}</span> <b>${esc(k[1])}</b>${rk?`<span class="upb${rk.r[ki]==1?" b1":""}">↑ ${rk.r[ki]}º</span>`:""} <span class="tag m">${k[6]}</span><p>${esc(k[8])}</p><small class="mob">Recarga ${k[4]} · DS ${k[5]}</small></td><td class="pc">${k[2]}</td><td class="hide">${k[4]}</td><td class="hide">${k[5]}</td></tr>`).join('')}</tbody></table><p class="note">${(st||ms||{}).lv?`Dano das skills no nível ${(st||ms).lv} (sobe até 10/10 com a maestria).`:"Dano como aparece nos prints do jogo. Cada skill sobe até 10/10 com a maestria."}${rk?(rk.man?" ↑ = ordem sugerida para upar com a maestria (o motivo está na build, na Visão geral).":" ↑ = ordem sugerida para upar: primeiro a skill que prepara a mecânica do Mega, depois a de mais dano por segundo."):""}</p>`:'<p class="note">Skills a registrar com os prints do jogo.</p>'):
 (d[6].length?`<table class="skt"><tbody>${d[6].map(k=>`<tr><td><span class="k">${esc(k[0])}</span></td><td><b>${esc(k[1])}</b>${k[2]?`<p>${esc(k[2])}</p>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Skills a registrar com os prints do jogo.</p>')+(d[7]?`<h3 style="margin:16px 0 4px;font-size:18px">Rotação</h3><div class="rot">${d[7].split(" → ").map(x=>`<span>${esc(x)}</span>`).join('<i>→</i>')}</div>`:'')}
 </div></div></div></div>`}
 
@@ -687,7 +706,7 @@ const DUNG=[["Infinity Mountain: Dark Alliance", "Ogremon", "21 / 26 / 70", "Fra
 const DGNOTE="Janela Dungeons: 10 masmorras da história, até 4 jogadores, 30 min. Entradas por conta: 21 por semana (zera segunda 00:00). Com a semana cheia você entra como Ajudante, sem prêmio, e ganha Moedas do Ajudante (até 200). Falha ou queda devolve a entrada (5 por dia); sair não devolve. O Easy dá só a Moeda de Aventura (troca com o Piximon). O Hard pede 3+ jogadores e Digimon nível 65+. O prêmio do chefe sai quando o tank (Vanguard) leva 60% dos golpes e o suporte cura 3 vezes. Cada chefe solta um Selo: abra com o Abridor de Selo para ganhar bônus (10 selos = Mestre). Em todas, o Normal e o Hard dão Engrenagem Negra (100%), a caixa do chefe (100%), Digiovos para scan (60–90%), Data Chip (~45%) e às vezes um Digiovo para devolução.";
 const ZONES=[["Tail's Town",14,26,"Hub: Selos do Gennai, Criação de item"],["Ilha Arquivo",36,62,"Raids de Shellmon, Seadramon, Monzaemon"],["Odaiba",62,24,"Capitães (selos) e raids de MC4"],["Ponte de Minato",56,48,"Limpe os mobs antes do chefe"],["Deserto",82,58,"DigiSoul Cristalizada (Specialist)"],["Pirâmide",86,82,"DigiSoul Cristalizada (Specialist)"],["Montanha Espiral",30,86,"Dark Masters (em breve)"]];
 const NOTES=[
-["21/12/2026","Site","v1.6",["Upar skills: ordem sugerida para upar F1 a F4 de cada um dos 24 Megas, com o motivo","Marca ↑ 1º nas skills de todas as formas da linha de evolução","Removida a coluna Nível das skills: todas já vêm liberadas ao evoluir","Tabelas dos conjuntos (3 e 6 peças) sem cortar no celular","Nível das skills corrigido: vai até 10/10 com a maestria"]],
+["21/12/2026","Site","v1.6",["Upar skills: ordem sugerida para upar F1 a F4 de cada um dos 24 Megas, com o motivo","Marca ↑ 1º nas skills de todas as formas da linha de evolução","Removida a coluna Nível das skills: todas já vêm liberadas ao evoluir","Tabelas dos conjuntos (3 e 6 peças) sem cortar no celular","Nível das skills corrigido: vai até 10/10 com a maestria","Celular: recarga e DS nas skills, e tabelas viram blocos sem cortar","Indicação de jogador na ordem de skills: CresGarurumon por Zailor","Minha tier list: monte a sua por classe e gere uma imagem para compartilhar"]],
 ["20/12/2026","Site","v1.5",["Buscador de materiais: onde cada item cai, com a chance","Calculadora de crafting do Zudomon com custo total","Montador de party com análise para o Hard e falso tank","Meu progresso: Megas, Digivice, conjuntos e Selos","Planejador das 21 entradas da semana","Vantagem de atributo no comparador","Classes corrigidas: Piedmon Duelist, MetalGarurumon e BlitzGreymon Caster, CresGarurumon Fighter"]],
 ["19/12/2026","Site","v1.4",["Site no ar em dto-guia.vercel.app","Masmorras com níveis, drops e Selos","Mapas das 19 áreas com NPCs, monstros e chefes","Recruta, Agente e Materiais de Digivice no Zudomon","Skills F1 a F4 com dano e recarga em todos os Megas da Digidex"]],
 ["17/12/2026","Site","v1.3",["Builds em cada Mega, tier list, guia para iniciantes, FAQ, mapas e drops","Links diretos para cada Digimon, busca no site inteiro e comparador","Aba Eventos (em breve) e Digidex organizada por classe"]],
@@ -748,13 +767,16 @@ const UPMEC=/Coração Bravo|Remate|Quebrar o Gelo|Pétalas|Asas:|Carga:|Queimad
 function upRank(st){const sk=st&&st.sk;if(!sk||sk.length<2)return null;const u=/^Mega/.test(st.st)&&UPSK[st.n];
  if(u){const r=[];u.forEach((x,i)=>r[x[0]-1]=i+1);return {r,man:1}}
  const sc=sk.map((k,i)=>({i,v:(UPMEC.test(k[8])?1e6:0)+pnum(k[2])/(pnum(k[4])||1)}));sc.sort((a,b)=>b.v-a.v);const r=[];sc.forEach((x,p)=>r[x.i]=p+1);return {r,man:0}}
+// indicações de jogadores: {Mega:[[jogador,[ordem F]]]}
+const UPPL={CresGarurumon:[["Zailor",[4,3,1,2]]]};
+function upPl(d){const u=UPPL[d[0]];if(!u)return '';const nm=upNames(d);return `<div class="upj"><small>Indicação de jogador</small>${u.map(([j,o])=>`<div class="upj-r"><b>${esc(j)}</b>${o.map((f,i)=>`<span><span class="upn">${i+1}º</span><span class="fk">F${f}</span>${esc(nm[f-1])}</span>`).join('')}</div>`).join('')}</div>`}
 function upNames(d){const ms=megaStage(d);return [0,1,2,3].map(i=>ms&&ms.sk[i]?ms.sk[i][1]:(d[6][i]?d[6][i][1]:"F"+(i+1)))}
 function upBlock(d){const u=UPSK[d[0]];if(!u)return '';const nm=upNames(d);
- return `<div class="ups"><small>Ordem para upar as skills (maestria)</small><ol>${u.map((x,i)=>`<li><span class="upn">${i+1}º</span><span class="fk">F${x[0]}</span><b>${esc(nm[x[0]-1])}</b><p>${esc(x[1])}</p></li>`).join('')}</ol></div>`}
+ return `<div class="ups"><small>Ordem para upar as skills (maestria)</small><ol>${u.map((x,i)=>`<li><span class="upn">${i+1}º</span><span class="fk">F${x[0]}</span><b>${esc(nm[x[0]-1])}</b><p>${esc(x[1])}</p></li>`).join('')}</ol>${upPl(d)}</div>`}
 
 
 // ---------- rotas ----------
-const GS=[["inicio","Iniciantes"],["cres","Crescimento"],["prog","Meu progresso"],["zudo","Criação (Zudomon)"],["calc","Calculadora de crafting"],["mats","Buscador de materiais"],["megas","Como pegar Megas"],["tier","Tier list"],["skills","Upar skills"],["party","Montador de party"],["mapas","Mapas e drops"],["dgs","Masmorras"],["dicas","Dicas"],["notas","Atualizações"]];
+const GS=[["inicio","Iniciantes"],["cres","Crescimento"],["prog","Meu progresso"],["zudo","Criação (Zudomon)"],["calc","Calculadora de crafting"],["mats","Buscador de materiais"],["megas","Como pegar Megas"],["tier","Tier list"],["skills","Upar skills"],["mytier","Minha tier list"],["party","Montador de party"],["mapas","Mapas e drops"],["dgs","Masmorras"],["dicas","Dicas"],["notas","Atualizações"]];
 if(!S.gs)S.gs="inicio";
 function setHash(){let h=S.tab;if(S.open>=0)h="digidex/"+slug(D[S.open][0]);else if(S.tab=="guia")h="guia/"+S.gs;try{if(S.pushNext){S.pushNext=0;history.pushState(null,"","#"+h)}else history.replaceState(history.state,"","#"+h)}catch(e){}}
 function snap(){try{history.replaceState({snap:{tab:S.tab,gs:S.gs,open:S.open,mq:S.mq||"",calc:S.calc||"",y:scrollY}},"",location.hash)}catch(e){}S.pushNext=1;S.hb=(S.hb||0)+1}
@@ -830,7 +852,7 @@ GV.megas=()=>`<p class="lead">Cada linha precisa de um item de evolução. Mega+
 <p class="note">Em <b>Mega Evolution</b> ficam os 10 itens, e cada um libera o slot de evolução de uma Mega:</p>
 <div class="crest-g">${CREST.map(c=>{const i=idxOf(c[1]),pic=PICS[c[1]];return `<button class="ti"${i>=0?` data-open="${i}"`:''}>${pic?`<img src="${IMG[pic]}" alt="" loading="lazy">`:''}<b>${esc(c[0])}</b><span>${esc(c[1])}${c[2]?` <small>(${c[2]})</small>`:''}</span></button>`}).join('')}</div>
 <p class="note">7 selos = 7 dias de diária por Mega. Dica: faça a quest todo dia junto com a party dos capitães de Odaiba.</p><p class="note"><b>Voice of the Sea</b> (no Gennai) não é item de Mega: é uma missão para visitar a antiga balsa das crianças. Crie a <b>Toy Raft</b> com 3 Timber (madeira da orla do Waterfront), 3 Rope (corda presa nas conchas dos Syakomon) e 1 Canvas (vela velha achada pelos Crabmon). Custo 0, 100%.</p></div>`;
-GV.tier=()=>`<p class="lead">Ranking do guia para o beta, pensando em PvE e masmorras em grupo. Toque num Mega para abrir a ficha com a build.</p>
+GV.tier=()=>`<p class="lead">Ranking do guia para o beta, pensando em PvE e masmorras em grupo. Toque num Mega para abrir a ficha com a build.</p><p><button class="btn sm" data-gs="mytier">Montar a minha tier list ›</button></p>
 <div class="tiers">${TIER.map(t=>`<div class="trow rv t${t[0].replace("?","x")}"><div class="tl-l"><b>${t[0]}</b></div><div class="tl-r"><p class="note">${t[1]}</p><div class="tl-items">${t[2].map(n=>{const i=idxOf(n);if(i<0)return'';const d=D[i],pic=PICS[n];return `<button class="ti" data-open="${i}" style="--c:${GCOL[d[1]]}">${pic?`<img src="${IMG[pic]}" alt="" loading="lazy">`:`<span class="eg">${egg(GCOL[d[1]],"ti"+i)}</span>`}<b>${esc(n)}</b><small>${CL[d[2]][0]}</small>${TIERWHY[n]?`<em>${fz(TIERWHY[n],d)}</em>`:''}</button>`}).join('')}</div></div></div>`).join('')}</div>
 <p class="note">A tier list muda com o balanceamento do jogo. Sugestão do guia, não ranking da equipe de desenvolvimento.</p>`;
 GV.skills=()=>`<p class="lead">Qual skill upar primeiro quando a maestria liberar pontos. A ordem de cada Mega também aparece na ficha dele, dentro da build.</p>
@@ -840,10 +862,47 @@ GV.skills=()=>`<p class="lead">Qual skill upar primeiro quando a maestria libera
 <li><b>Suporte:</b> primeiro cura e escudo da party, depois os bônus. A skill que só junta recurso fica por último.</li>
 <li><b>Formas anteriores (Rookie, Champion, Ultimate):</b> primeiro a skill que já prepara a mecânica do Mega (Pétalas, Asas, Carga, Remate, Coração Bravo, Queimadura); sem isso, a de mais dano por segundo (dano ÷ recarga). Veja a marca <span class="upb">↑ 1º</span> em cada forma da linha de evolução, na ficha.</li>
 </ul></div>
-<div class="upg">${D.map((d,i)=>{const u=UPSK[d[0]];if(!u)return '';const nm=upNames(d),pic=PICS[d[0]];
+<p class="note">Os cards mostram a ordem do guia. Onde houver, aparece também a indicação de um jogador da comunidade.</p><div class="upg">${D.map((d,i)=>{const u=UPSK[d[0]];if(!u)return '';const nm=upNames(d),pic=PICS[d[0]];
  return `<div class="pn upc" style="--c:${GCOL[d[1]]}"><button class="upc-h" data-open="${i}">${pic?`<img src="${IMG[pic]}" alt="" loading="lazy">`:`<span class="eg">${egg(GCOL[d[1]],"up"+i)}</span>`}<span><b>${esc(d[0])}</b><small>${CL[d[2]][0]}</small></span><i>Ver ficha ›</i></button>
-<ol>${u.map((x,j)=>`<li><span class="upn">${j+1}º</span><span class="fk">F${x[0]}</span><span>${esc(nm[x[0]-1])}</span></li>`).join('')}</ol></div>`}).join('')}</div>
+<ol>${u.map((x,j)=>`<li><span class="upn">${j+1}º</span><span class="fk">F${x[0]}</span><span>${esc(nm[x[0]-1])}</span></li>`).join('')}</ol>${upPl(d)}</div>`}).join('')}</div>
 <p class="note">Sugestão do guia com base nas skills do jogo (beta), pensando em PvE e masmorras. Se no jogo o nível da skill mudar só o dano, tanques e suportes podem subir antes as skills de dano.</p>`;
+// ---------- minha tier list (salva no navegador) ----------
+const MT=[["S","#ff4d6d"],["A","#ff7a1a"],["B","#ffd36b"],["C","#29f0d0"],["D","#5aa8ff"]];
+const MTC=[["all","Todas"],...Object.keys(CL).filter(k=>k!="DPS"&&D.some(d=>d[2]==k)).map(k=>[k,CL[k][0]])];
+function mtList(){const c=S.mtc||"all";S.mtl=S.mtl||{};S.mtl[c]=S.mtl[c]||{};return S.mtl[c]}
+function mtPics(c){return D.filter(d=>c=="all"||d[2]==c)}
+function mtChip(d){const n=d[0],pic=PICS[n],i=D.indexOf(d);return `<button class="mtd${S.msel==n?" on":""}" data-mpick="${esc(n)}" draggable="true" title="${esc(n)}" style="--c:${GCOL[d[1]]}">${pic?`<img src="${IMG[pic]}" alt="" draggable="false">`:`<span class="eg">${egg(GCOL[d[1]],"mt"+i)}</span>`}<small>${esc(n)}</small></button>`}
+GV.mytier=()=>{const c=S.mtc||"all",L=mtList(),ds=mtPics(c),pool=ds.filter(d=>!L[d[0]]);
+ return `<p class="lead">Monte a sua tier list. Toque num Digimon e depois na linha (S, A, B, C ou D), ou arraste no computador. Fica salva neste navegador.</p>
+<div class="mtc">${MTC.map(([k,n])=>`<button data-mtc="${k}" aria-pressed="${c==k}">${n}</button>`).join('')}</div>
+<div class="mtb" id="mtb">${MT.map(([t,col])=>`<div class="mtr" data-mrow="${t}"><div class="mtl" style="--t:${col}"><b>${t}</b></div><div class="mti">${ds.filter(d=>L[d[0]]==t).map(mtChip).join('')||'<span class="mte">Toque aqui para colocar</span>'}</div></div>`).join('')}</div>
+<div class="mtp" data-mrow="">${pool.length?`<small>Sem nota (${pool.length})</small><div class="mti">${pool.map(mtChip).join('')}</div>`:'<small>Todos classificados. Toque num Digimon e aqui para tirar a nota.</small>'}</div>
+${S.msel?`<p class="note mts">Selecionado: <b>${esc(S.msel)}</b>. Toque numa linha para colocar.</p>`:''}
+<div class="mta"><button class="btn sm" data-mimg>📷 Gerar imagem para compartilhar</button><button class="btn g sm" data-mreset>${S.mrc?"Toque de novo para confirmar":"Limpar esta aba"}</button></div>
+<div id="mtout"></div>
+<p class="note">Cada aba (Todas e cada classe) tem a sua lista. Nada é enviado para fora: a lista fica só neste aparelho.</p>`};
+window.mtDrop=(n,t)=>{S.msel=n;mtPlace(t);const y=scrollY;render();scrollTo(0,y)};
+function mtPlace(t){if(!S.msel)return;const L=mtList();if(t)L[S.msel]=t;else delete L[S.msel];S.msel=null}
+async function mtImage(){const c=S.mtc||"all",L=mtList(),ds=mtPics(c),W=900,P=16,SZ=76,LW=90,perRow=Math.floor((W-LW-P*2)/(SZ+8));
+ const rows=MT.map(([t,col])=>[t,col,ds.filter(d=>L[d[0]]==t)]);const hs=rows.map(r=>Math.max(1,Math.ceil(r[2].length/perRow))*(SZ+26)+10);
+ const H=90+hs.reduce((a,b)=>a+b,0)+50;const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+ g.fillStyle="#050d10";g.fillRect(0,0,W,H);g.fillStyle="#e9fbf8";g.font="bold 30px Orbitron, sans-serif";g.fillText("Minha tier list",P,46);
+ g.fillStyle="#9cc4bd";g.font="18px Inter, sans-serif";g.fillText("Digital Tales Origin · "+(MTC.find(x=>x[0]==c)||["","Todas"])[1],P,74);
+ const load=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+ let y=90;for(let i=0;i<rows.length;i++){const [t,col,it]=rows[i],h=hs[i];
+  g.fillStyle="rgba(8,26,30,.9)";g.fillRect(P,y,W-P*2,h-6);g.fillStyle=col;g.fillRect(P,y,LW-10,h-6);
+  g.fillStyle="#050d10";g.font="bold 40px Orbitron, sans-serif";g.textAlign="center";g.fillText(t,P+(LW-10)/2,y+(h-6)/2+14);g.textAlign="left";
+  for(let j=0;j<it.length;j++){const d=it[j],x=P+LW+(j%perRow)*(SZ+8),yy=y+8+Math.floor(j/perRow)*(SZ+26);const pic=PICS[d[0]];
+   if(pic){const im=await load(IMG[pic]);if(im){const s=Math.min(SZ/im.width,SZ/im.height);g.drawImage(im,x+(SZ-im.width*s)/2,yy+(SZ-im.height*s)/2,im.width*s,im.height*s)}}
+   g.fillStyle="#e9fbf8";g.font="11px Inter, sans-serif";g.textAlign="center";const n=d[0].length>13?d[0].slice(0,12)+"…":d[0];g.fillText(n,x+SZ/2,yy+SZ+14);g.textAlign="left"}
+  y+=h}
+ g.fillStyle="#29f0d0";g.font="16px Inter, sans-serif";g.fillText("dto-guia.vercel.app",P,H-18);
+ let url;try{url=cv.toDataURL("image/png")}catch(e){url=null}
+ const o=document.getElementById("mtout");if(!o)return;
+ o.innerHTML=url?`<div class="pn mto"><img src="${url}" alt="Minha tier list"><div class="mta"><a class="btn sm" href="${url}" download="minha-tier-list-dto.png">⬇ Baixar imagem</a></div><p class="note">No celular, se o botão não baixar, segure o dedo na imagem e escolha salvar. Ou tire um print da tela.</p></div>`:'<p class="note">Não deu para gerar a imagem neste navegador. Tire um print da tela.</p>';
+ o.scrollIntoView({behavior:"smooth",block:"start"})}
+
+
 GV.mapas=()=>`<p class="lead">Mapas tirados do jogo. Escolha uma área para ver os NPCs, os monstros com nível e atributo e os chefes de raid.</p>
 <div class="pn wl rv"><h3>Mundo · mapas do Jump Booster</h3><div class="wg">${WORLD.map(w=>`<div><b>${esc(w[0])}</b><ul>${w[1].map(m=>{const a=AREAS.findIndex(x=>x.n==m);return `<li>${a>=0?`<button class="al${(S.ar||0)==a?" on":""}" data-ar="${a}">${esc(m)}</button>`:`<span>${esc(m)}</span>`}</li>`}).join('')}</ul></div>`).join('')}</div><p class="note">Todas as áreas que dá para abrir já têm mapa no guia. Whamon's Raft e Terraço da Fuji TV aparecem na lista do Jump Booster, mas não dá para acessar.</p></div>
 <div class="atab">${AREAS.map((a,i)=>`<button class="al${(S.ar||0)==i?" on":""}" data-ar="${i}">${esc(a.n)}</button>`).join('')}</div>
@@ -1053,6 +1112,12 @@ function go(t){snap();if(t.includes("/"))route(t);else{S.tab=t;S.open=-1}setHash
 nav.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);const cur=(S.open>=0?"digidex/"+slug(D[S.open][0]):S.tab=="guia"?"guia/"+S.gs:S.tab);if(h&&h!=cur&&route(h))render(true)});
 main.addEventListener("click",e=>{let b;const keep=()=>{const y=scrollY;render();scrollTo(0,y)};
+
+ if(b=e.target.closest("[data-mtc]")){S.mtc=b.dataset.mtc;S.msel=null;S.mrc=0;return keep()}
+ if(b=e.target.closest("[data-mpick]")){const n=b.dataset.mpick;if(S.msel&&S.msel!=n){const r=b.closest("[data-mrow]");if(r){mtPlace(r.dataset.mrow);return keep()}}S.msel=S.msel==n?null:n;return keep()}
+ if(b=e.target.closest("[data-mrow]")){if(S.msel){mtPlace(b.dataset.mrow);return keep()}return}
+ if(e.target.closest("[data-mreset]")){if(!S.mrc){S.mrc=1;keep();setTimeout(()=>{S.mrc=0},4000);return}S.mrc=0;S.mtl=S.mtl||{};S.mtl[S.mtc||"all"]={};S.msel=null;return keep()}
+ if(e.target.closest("[data-mimg]")){mtImage();return}
  if(b=e.target.closest("[data-back]")){history.back();return}
  if(b=e.target.closest("[data-mat]")){snap();S.mq=b.dataset.mat;if(S.tab!="guia"||S.gs!="mats"){S.tab="guia";S.gs="mats";S.open=-1;setHash();render();const m=document.getElementById("mq");m&&scrollTo({top:m.getBoundingClientRect().top+scrollY-130,behavior:red?"auto":"smooth"});return}setHash();render();const m=document.getElementById("mq");m&&scrollTo({top:m.getBoundingClientRect().top+scrollY-130,behavior:red?"auto":"smooth"});return}
  if(b=e.target.closest("[data-calc]")){snap();S.calc=b.dataset.calc;S.own=[];S.tab="guia";S.gs="calc";S.open=-1;setHash();render();const c=document.getElementById("calc");c&&scrollTo({top:c.getBoundingClientRect().top+scrollY-130,behavior:red?"auto":"smooth"});return}
@@ -1145,6 +1210,15 @@ route(location.hash.slice(1)||S.tab);S.ti=0;size();setTheme(0);setHash();
 loop();
 }
 </script>
-<footer class="ft">Guia Oficial · Digital Tales Origin<br>Atualizado em 21/12/2026 · v1.6<br>© <span id="yr">2026</span> Todos os direitos reservados · Dev <b style="color:var(--a)">Alway-L</b></footer><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
+<footer class="ft">Guia Oficial · Digital Tales Origin<br>Atualizado em 21/12/2026 · v1.7<br>© <span id="yr">2026</span> Todos os direitos reservados · Dev <b style="color:var(--a)">Alway-L</b></footer><script>document.getElementById("yr").textContent=new Date().getFullYear();
+(()=>{let q=0;const fix=()=>{q=0;document.querySelectorAll('table').forEach(t=>{if(t.dataset.stk||t.classList.contains('skt')||t.classList.contains('set-tb'))return;const hs=[...t.querySelectorAll('thead th')].map(x=>x.innerText.trim());if(hs.length<3)return;t.dataset.stk=1;t.classList.add('stk');t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(i&&hs[i])td.setAttribute('data-l',hs[i]);if(i&&td.innerText.length>38)td.classList.add('wide')}))})};
+new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fix)}).observe(document.body,{childList:true,subtree:true});fix()})();
+
+(()=>{let dragN=null;const m=document.querySelector("main")||document.body;
+ m.addEventListener("dragstart",e=>{const b=e.target.closest&&e.target.closest("[data-mpick]");if(!b)return;dragN=b.dataset.mpick;try{e.dataTransfer.setData("text/plain",dragN)}catch(_){}});
+ m.addEventListener("dragover",e=>{if(dragN&&e.target.closest("[data-mrow]"))e.preventDefault()});
+ m.addEventListener("drop",e=>{const r=e.target.closest("[data-mrow]");if(!dragN||!r)return;e.preventDefault();const n=dragN;dragN=null;mtDrop(n,r.dataset.mrow)});
+ m.addEventListener("dragend",()=>{dragN=null})})();
+</script>
 </body>
 </html>
